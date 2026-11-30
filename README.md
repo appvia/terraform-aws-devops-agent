@@ -280,7 +280,7 @@ The `terraform-docs` utility is used to generate this README. Follow the below s
 ## Providers
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0.0 |
 | <a name="provider_awscc"></a> [awscc](#provider\_awscc) | ~> 1.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9 |
@@ -288,18 +288,18 @@ The `terraform-docs` utility is used to generate this README. Follow the below s
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_agent_space_name"></a> [agent\_space\_name](#input\_agent\_space\_name) | Display name of the DevOps Agent Space (shown in the console — spaces allowed) | `string` | n/a | yes |
-| <a name="input_agentspace_region"></a> [agentspace\_region](#input\_agentspace\_region) | AWS region where the Agent Space is deployed. Supported regions: us-east-1, us-west-2, ca-central-1, sa-east-1, ap-south-1, ap-southeast-1, ap-southeast-2, ap-northeast-1, eu-central-1, eu-west-1. Note: eu-west-2 has the service API but the CloudFormation type is not yet registered there. | `string` | n/a | yes |
+| <a name="input_agentspace_region"></a> [agentspace\_region](#input\_agentspace\_region) | AWS region where the Agent Space is deployed. Supported regions: us-east-1, us-west-2, ca-central-1, sa-east-1, ap-south-1, ap-southeast-1, ap-southeast-2, ap-northeast-1, eu-central-1, eu-west-1. Note: eu-west-2 has the aidevops service endpoint but the AWS::DevOpsAgent::AgentSpace CloudFormation type is not yet registered there. | `string` | n/a | yes |
 | <a name="input_agent_space_description"></a> [agent\_space\_description](#input\_agent\_space\_description) | Description for the DevOps Agent Space | `string` | `"AWS DevOps Agent Space"` | no |
 | <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Short slug used in IAM role names — no spaces or special chars. Defaults to agent\_space\_name with spaces replaced by hyphens if not set. | `string` | `""` | no |
-| <a name="input_secondary_accounts"></a> [secondary\_accounts](#input\_secondary\_accounts) | Map of secondary accounts to associate as secondary sources. Key is a short label (used in resource names). Leave empty on first apply; populate after capturing agent\_space\_arn. | <pre>map(object({<br/>    account_id             = string<br/>    cross_account_role_arn = string<br/>  }))</pre> | `{}` | no |
+| <a name="input_secondary_accounts"></a> [secondary\_accounts](#input\_secondary\_accounts) | Map of secondary accounts to associate as secondary sources. Key is a short label (used in resource names). Leave empty on first apply; populate after capturing agent\_space\_arn. | <pre>map(object({<br>    account_id             = string<br>    cross_account_role_arn = string<br>  }))</pre> | `{}` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to resources | `map(string)` | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_agent_space_arn"></a> [agent\_space\_arn](#output\_agent\_space\_arn) | ARN of the DevOps Agent Space — use this to scope the workload cross-account role trust policy |
 | <a name="output_agent_space_id"></a> [agent\_space\_id](#output\_agent\_space\_id) | ID of the DevOps Agent Space |
 | <a name="output_agent_space_name"></a> [agent\_space\_name](#output\_agent\_space\_name) | Name of the DevOps Agent Space |
