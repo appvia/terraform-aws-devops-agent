@@ -18,5 +18,4 @@ variable "permissions_boundary_arn" {
 variable "tags" {
   description = "Tags to apply to resources."
   type        = map(string)
-  default     = {}
 }
